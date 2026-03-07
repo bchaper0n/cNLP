@@ -35,7 +35,7 @@ char **getWordsFromFile(const int MAX_TOKENS, const int MAX_TOKEN_LEN, const cha
         
     FILE *p_input_file = fopen(INPUT_FILE_PATH, "r"); // open input file
     
-    char **tokens = malloc(MAX_TOKENS * sizeof(char*)); // allocate mem for string array 
+    char **tokens = (char**) malloc(MAX_TOKENS * sizeof(char*)); // allocate mem for string array 
 
     char ch; // char from file
     int word_count = -1; // set word to -1 (increments when new word starts, so = 0 for 1st word)
@@ -50,8 +50,7 @@ char **getWordsFromFile(const int MAX_TOKENS, const int MAX_TOKEN_LEN, const cha
                 }
                 else { // if letter
                     if (!prev_was_letter){ // if start of new word
-                        tokens[++word_count] = malloc(MAX_TOKEN_LEN * sizeof(char)); // allocate memory for string 
-                        memset(tokens[word_count], 0, MAX_TOKEN_LEN); // empty content of string's mem address
+                        tokens[++word_count] = (char*) calloc(MAX_TOKEN_LEN, sizeof(char)); // allocate memory for string and empty content at address
                         letter_count = 0; // reset char count
                     }
                     tokens[word_count][letter_count++] = ch; // save char in string and 
